@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller Mecánico Ríos | Ingeniería de Precisión</title>
+    <!-- Google Fonts: Inter para cuerpo y Montserrat para títulos técnicos -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #b00020;
+            --dark: #0a0a0a;
+            --dark-light: #141414;
+            --gray-metallic: #4a4a4a;
+            --text-white: #ffffff;
+            --text-gray: #a0a0a0;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .brand {
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 2rem;
+            transition: var(--transition);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-box {
+            background-color: var(--primary);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.5rem;
+        }
+
+        .brand-name {
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: -0.05em;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links { display: flex; }
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .btn-nav {
+            background: var(--primary);
+            padding: 0.75rem 1.5rem;
+            font-weight: 800;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, var(--dark) 20%, transparent 100%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-tagline {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-tagline span {
+            width: 40px;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 span { color: var(--primary); }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-gray);
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.25rem 2.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #8e001a;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: black;
+        }
+
+        /* --- Authority --- */
+        .authority {
+            padding: 6rem 2rem;
+            background: var(--dark-light);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .authority-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (min-width: 992px) {
+            .authority-grid { grid-template-columns: 1.2fr 0.8fr; }
+        }
+
+        .authority h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-icon {
+            background: rgba(176, 0, 32, 0.1);
+            padding: 1rem;
+            height: fit-content;
+            color: var(--primary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background: var(--dark);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            border-left: 4px solid var(--gray-metallic);
+            transition: var(--transition);
+        }
+
+        .stat-card:nth-child(odd) { border-color: var(--primary); }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--text-gray);
+            text-transform: uppercase;
+        }
+
+        /* --- Services --- */
+        .services {
+            padding: 8rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 { font-size: 3rem; margin-bottom: 1rem; }
+        .section-header p { color: var(--text-gray); text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.8rem; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--dark-light);
+            padding: 3rem 2rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .service-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .service-card i { color: var(--primary); margin-bottom: 2rem; display: block; }
+
+        .service-card h3 { margin-bottom: 1rem; }
+        .service-card p { color: var(--text-gray); margin-bottom: 2rem; font-size: 0.95rem; }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .service-card:hover::after { width: 100%; }
+
+        /* --- Objection Elimination --- */
+        .objections {
+            padding: 6rem 2rem;
+            background: var(--dark-light);
+            text-align: center;
+        }
+
+        .obj-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .obj-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .obj-item i {
+            background: var(--primary);
+            width: 60px;
+            height: 60px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 20px rgba(176, 0, 32, 0.4);
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 8rem 2rem 4rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-cta h2 { font-size: clamp(2rem, 6vw, 4rem); font-style: italic; margin-bottom: 4rem; }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+            margin-top: 6rem;
+            text-align: left;
+        }
+
+        .footer-col h4 { color: var(--primary); margin-bottom: 1.5rem; }
+        .footer-col p, .footer-col li { color: var(--text-gray); font-size: 0.9rem; margin-bottom: 0.5rem; list-style: none; }
+
+        .sticky-mobile {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            z-index: 999;
+        }
+
+        @media (min-width: 768px) { .sticky-mobile { display: none; } }
+
+        .sticky-btn {
+            flex: 1;
+            padding: 1.25rem;
+            text-align: center;
+            font-weight: 800;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .sticky-call { background: var(--primary); color: white; border-right: 1px solid rgba(255,255,255,0.1); }
+        .sticky-cite { background: white; color: black; }
+
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="logo-container">
+            <div class="logo-box text-white">R</div>
+            <div class="brand-name uppercase">Taller Ríos</div>
+        </div>
+        <div class="nav-links">
+            <a href="#servicios">SERVICIOS</a>
+            <a href="#autoridad">NOSOTROS</a>
+            <a href="#proceso">PROCESO</a>
+            <a href="#contacto" class="btn btn-nav">AGENDA CITA</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg">
+            <img src="https://images.unsplash.com/photo-1486006920555-c77dcf18193c?auto=format&fit=crop&q=80" alt="[Taller mecánico de lujo]">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-tagline">
+                <span></span> INGENIERÍA DE PRECISIÓN
+            </div>
+            <h1>Reparaciones mecánicas de <span>alto nivel</span> para vehículos exigentes.</h1>
+            <p>En Taller Mecánico Ríos diagnosticamos, reparamos y garantizamos cada servicio con tecnología de punta. Nada de improvisaciones, solo resultados profesionales.</p>
+            <div class="hero-actions">
+                <a href="#contacto" class="btn btn-primary">
+                    <i data-lucide="calendar"></i>
+                    Agenda tu diagnóstico
+                </a>
+                <a href="tel:5551234567" class="btn btn-outline">
+                    <i data-lucide="phone"></i>
+                    Llámanos ahora
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="authority" id="autoridad">
+        <div class="container">
+            <div class="authority-grid">
+                <div>
+                    <h2>No es solo mecánica. Es precisión y responsabilidad técnica.</h2>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon"><i data-lucide="monitor"></i></div>
+                        <div>
+                            <h4>Software de Verificación Avanzado</h4>
+                            <p>Utilizamos el software de gestión y análisis más avanzado del mercado para garantizar un mapeo completo de la salud de su vehículo.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon"><i data-lucide="binary"></i></div>
+                        <div>
+                            <h4>Mejor Tecnología de Verificación</h4>
+                            <p>Contamos con la mejor tecnología para verificar autos, asegurando que cada componente cumpla con los estándares de seguridad más estrictos.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon"><i data-lucide="search"></i></div>
+                        <div>
+                            <h4>Diagnosticamos antes de reparar</h4>
+                            <p>Identificamos la raíz del problema mediante telemetría digital avanzada, evitando cambios de piezas innecesarios.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">+10</div>
+                        <div class="stat-label">Años de Experiencia</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Garantía Real</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">V 4.0</div>
+                        <div class="stat-label">Software Actualizado</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">TOP</div>
+                        <div class="stat-label">Tecnología</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="servicios">
+        <div class="container">
+            <div class="section-header">
+                <h2>Servicios Premium</h2>
+                <p>Mantenemos los estándares de fábrica con tecnología alemana</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <i data-lucide="wrench" size="32"></i>
+                    <h3>Reparación de Motores</h3>
+                    <p>Soluciones profundas y duraderas. Reconstrucción con precisión micrométrica apoyada en software de simulación.</p>
+                </div>
+                <div class="service-card">
+                    <i data-lucide="monitor-check" size="32"></i>
+                    <h3>Verificación Computarizada</h3>
+                    <p>Sistemas de diagnóstico en tiempo real que verifican el rendimiento óptimo de cada sensor y actuador del vehículo.</p>
+                </div>
+                <div class="service-card">
+                    <i data-lucide="cpu" size="32"></i>
+                    <h3>Reprogramación de Módulos</h3>
+                    <p>Actualización de software y calibración de computadoras de abordo con herramientas certificadas internacionalmente.</p>
+                </div>
+                <div class="service-card">
+                    <i data-lucide="shield-check" size="32"></i>
+                    <h3>Frenos y Suspensión</h3>
+                    <p>Tu seguridad no es negociable. Calibración electrónica de sistemas ABS y control de estabilidad.</p>
+                </div>
+                <div class="service-card">
+                    <i data-lucide="zap" size="32"></i>
+                    <h3>Electricidad Automotriz</h3>
+                    <p>Precisión electrónica en sistemas complejos, detectamos fugas de corriente mediante equipos de alta sensibilidad.</p>
+                </div>
+                <div class="service-card" style="background: var(--primary); border: none;">
+                    <h3 style="margin-top: 1rem;">¿Deseas una Auditoría Técnica?</h3>
+                    <p style="color: white; opacity: 0.9;">Escaneo completo de software y hardware para su vehículo de alta gama.</p>
+                    <a href="#contacto" class="btn btn-outline" style="background: white; color: black; padding: 0.75rem 1.5rem; font-size: 0.7rem;">Solicitar Escaneo</a>
+                </div>
+            </div>
+
+            <div style="margin-top: 4rem; text-align: center; border: 1px solid rgba(255,255,255,0.1); padding: 2rem;">
+                <p style="font-style: italic; color: var(--text-gray);">
+                    "Invertimos constantemente en las herramientas de software más avanzadas del mundo para que tu auto reciba el trato que merece."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="objections">
+        <div class="container">
+            <h2 style="margin-bottom: 4rem; text-transform: uppercase;">Aquí sabes exactamente qué se hace</h2>
+            <div class="obj-grid">
+                <div class="obj-item">
+                    <i data-lucide="cpu"></i>
+                    <h4>Software de Punta</h4>
+                </div>
+                <div class="obj-item">
+                    <i data-lucide="check"></i>
+                    <h4>Cotización Previa</h4>
+                </div>
+                <div class="obj-item">
+                    <i data-lucide="shield"></i>
+                    <h4>Verificación Rigurosa</h4>
+                </div>
+                <div class="obj-item">
+                    <i data-lucide="award"></i>
+                    <h4>Garantía Total</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="container text-center">
+            <div class="footer-cta">
+                <h2>¿Listo para elevar el nivel de tu mecánica?</h2>
+                <div class="hero-actions" style="justify-content: center;">
+                    <a href="tel:5551234567" class="btn btn-primary" style="padding: 1.5rem 3rem;">
+                        LLÁMANOS: (555) 123-4567
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo-container" style="margin-bottom: 1.5rem;">
+                        <div class="logo-box">R</div>
+                        <div class="brand-name">Taller Ríos</div>
+                    </div>
+                    <p>Mecánica de alto desempeño y diagnóstico digital avanzado para clientes que buscan perfección técnica.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>HORARIOS</h4>
+                    <ul>
+                        <li>Lun - Vie: 8:00 AM - 6:00 PM</li>
+                        <li>Sábados: 9:00 AM - 2:00 PM</li>
+                        <li>Domingos: Cerrado</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>UBICACIÓN</h4>
+                    <p>Calle Industrial #45, Zona Centro.<br>Tu Ciudad, CP 12345.</p>
+                    <p style="text-decoration: underline; color: var(--primary);">Ver en Google Maps</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 6rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05); font-size: 0.7rem; color: var(--gray-metallic); display: flex; justify-content: space-between;">
+                <p>© 2024 Taller Mecánico Ríos. Ingeniería y Software Automotriz.</p>
+                <p>UX/UI BY PREMIUM DESIGNS</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="sticky-mobile">
+        <a href="tel:5551234567" class="sticky-btn sticky-call">Llamar Ahora</a>
+        <a href="#contacto" class="sticky-btn sticky-cite">Agendar Cita</a>
+    </div>
+
+    <script>
+        // Inicializar Iconos
+        lucide.createIcons();
+
+        // Efecto scroll en Navbar
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
